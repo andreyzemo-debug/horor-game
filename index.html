@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PROJECT: ECHO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- ============ LOADING ============ -->
+  <div id="loadingScreen">
+    <div class="loaderLogo">PROJECT:<span>ECHO</span></div>
+    <div class="loaderSpinner"></div>
+    <p id="loaderText">Initializing facility systems...</p>
+  </div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="vignette"></div>
+    <div id="damageFlash"></div>
+    <div id="crosshair"><span></span></div>
+
+    <div id="interactionPrompt" class="hidden">[E] Interact</div>
+
+    <div id="dialogueBox" class="hidden">
+      <div id="dialogueSpeaker">ECHO</div>
+      <p id="dialogueText"></p>
+    </div>
+
+    <div id="topLeftPanel" class="glass">
+      <div class="hudLabel">OBJECTIVE</div>
+      <p id="objectiveText">Wake up.</p>
+    </div>
+
+    <div id="bottomLeftPanel">
+      <div class="statRow">
+        <div class="statIcon">♥</div>
+        <div class="barBg"><div id="healthFill" class="barFill health"></div></div>
+      </div>
+      <div class="statRow">
+        <div class="statIcon">⚡</div>
+        <div class="barBg"><div id="staminaFill" class="barFill stamina"></div></div>
+      </div>
+    </div>
+
+    <div id="inventoryBar"></div>
+
+    <div id="flashlightIndicator" class="glass">🔦 <span id="flState">ON</span></div>
+
+    <div id="toastContainer"></div>
+
+    <div id="clickToPlayHint" class="hidden glass">Click to resume looking around</div>
+  </div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <div id="mainMenu" class="menuOverlay">
+    <div class="bgNoise"></div>
+    <div class="menuPanel glass">
+      <h1 class="title">PROJECT: <span>ECHO</span></h1>
+      <p class="subtitle">Something remembers you.</p>
+      <button class="menuBtn" id="btnNewGame">New Game</button>
+      <button class="menuBtn" id="btnContinue">Continue</button>
+      <button class="menuBtn" id="btnSettingsMain">Settings</button>
+      <button class="menuBtn" id="btnHowTo">How To Play</button>
+      <p class="footNote">v1.0 &mdash; 2094 Deep Archive Build</p>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS ============ -->
+  <div id="settingsMenu" class="menuOverlay hidden">
+    <div class="menuPanel glass">
+      <h2>Settings</h2>
+      <label class="settingRow">Mouse Sensitivity
+        <input type="range" id="sensSlider" min="1" max="10" step="0.5">
+      </label>
+      <label class="settingRow">Master Volume
+        <input type="range" id="volSlider" min="0" max="100" step="1">
+      </label>
+      <label class="settingRow checkboxRow">Fog Effect
+        <input type="checkbox" id="fogToggle">
+      </label>
+      <button class="menuBtn" id="btnSettingsBack">Back</button>
+    </div>
+  </div>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <div id="howToMenu" class="menuOverlay hidden">
+    <div class="menuPanel glass">
+      <h2>How To Play</h2>
+      <ul class="controlsList">
+        <li><span>WASD</span> Move</li>
+        <li><span>Mouse</span> Look Around</li>
+        <li><span>Shift</span> Sprint</li>
+        <li><span>Space</span> Jump</li>
+        <li><span>F</span> Toggle Flashlight</li>
+        <li><span>E</span> Interact</li>
+        <li><span>ESC</span> Pause</li>
+      </ul>
+      <button class="menuBtn" id="btnHowToBack">Back</button>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="pauseMenu" class="menuOverlay hidden">
+    <div class="menuPanel glass">
+      <h2>Paused</h2>
+      <button class="menuBtn" id="btnResume">Resume</button>
+      <button class="menuBtn" id="btnSaveGame">Save Game</button>
+      <button class="menuBtn" id="btnSettingsPause">Settings</button>
+      <button class="menuBtn" id="btnQuitMenu">Quit to Menu</button>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER ============ -->
+  <div id="gameOverScreen" class="menuOverlay hidden">
+    <div class="menuPanel glass">
+      <h1 class="gameOverTitle">YOU DIED</h1>
+      <p id="gameOverText">The dark took you before you found the light.</p>
+      <button class="menuBtn" id="btnRetry">Retry From Checkpoint</button>
+      <button class="menuBtn" id="btnGameOverMenu">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- ============ VICTORY ============ -->
+  <div id="victoryScreen" class="menuOverlay hidden">
+    <div class="menuPanel glass">
+      <h1 class="victoryTitle">ESCAPED</h1>
+      <p id="victoryText">You left the facility behind. ECHO's voice fades into static.</p>
+      <button class="menuBtn" id="btnVictoryMenu">Main Menu</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
